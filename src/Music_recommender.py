@@ -1,11 +1,15 @@
+import os
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 import math
-sp= spotipy.Spotify(auth_manager=SpotifyOAuth(client_id='4842612bd3c64d5786467aaefafef870',
-            client_secret='61548d789e6f4cc3a46e6edddc2ea46f',
-            redirect_uri='https://localhost:8888/callback',
-            scope="user-library-read" #read the user saved tracks
-            ))
+sp = spotipy.Spotify(
+    auth_manager=SpotifyOAuth(
+        client_id=os.environ["SPOTIFY_CLIENT_ID"],
+        client_secret=os.environ["SPOTIFY_CLIENT_SECRET"],
+        redirect_uri=os.environ.get("SPOTIFY_REDIRECT_URI", "https://localhost:8888/callback"),
+        scope="user-library-read",
+    )
+)
 # Emotion to target audio features mapping (based on Valence-Arousal model)
 EMOTION_TO_FEATURES = {
     'happy':     {'target_valence': 0.8, 'target_energy': 0.7, 'target_danceability': 0.7},
